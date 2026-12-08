@@ -775,7 +775,7 @@ line-height: 1.625;
   letter-spacing: 0.1rem;
 }
 
-li {
+.plan__feature {
   margin-top: 20px;
   font-weight: 500;
   color: var(--gray);
@@ -858,7 +858,7 @@ li {
 .plan:nth-child(2) .plan__price,
 .plan:nth-child(2) .plan__target,
 .plan:nth-child(2) .plan__duration,
-.plan:nth-child(2) li {
+.plan:nth-child(2) .plan__feature {
   color: #f7fafc;
 }
 
@@ -871,17 +871,6 @@ li {
 .plan:nth-child(2) .plan__middle {
   border-top: 2px solid rgb(102, 126, 234);
   border-bottom: 2px solid rgb(102, 126, 234);
-}
-
-.plans__blob {
-  z-index: -10;
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  transform: translateX(-50%) translateY(50%) scaleX(1) scaleY(1);
-  height: 256px;
-  width: 256px;
-  opacity: 0.25;
 }
 
 .plans {
@@ -1066,7 +1055,7 @@ footer {
     width: 5rem;
     bottom: -50px;
   }
-  
+
   h1 {
     font-size: 36px;
     color: #1a202c;
