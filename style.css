@@ -8,6 +8,9 @@
   --gray: #718096;
   --muted: #a0aec0;
   --light: #f7fafc;
+  --dark-gray: #4a5568;
+  --white: #fff;
+
 }
 
 * { 
@@ -116,10 +119,6 @@ button {
   border: none;
 }
 
-button, input { 
-  font: inherit; 
-}
-
 /* Navigation */
 
 nav { 
@@ -194,7 +193,7 @@ nav {
 }
 
 .nav__link:hover:after {
-  opacity: 0;
+  opacity: 1;
 }
 
 .nav__link--signup {
@@ -213,7 +212,7 @@ nav {
 .nav__link--signup:after {
   content: "";
   width: 0;
-  height  0;
+  height: 0;
 }
 
 .nav__link--signup:hover { 
@@ -844,7 +843,7 @@ line-height: 1.625;
 
 /* Testimonial */
 
-#testimonials .section {
+section #testimonials {
   padding: 0px;
 }
 
@@ -889,7 +888,7 @@ line-height: 1.625;
 }
 
 .testimonial__title {
-  color: #4a5568;
+  color: var(--dark-gray);
   line-height: 1.625;
   margin-top: 1rem;
   font-size: 1.25rem;
@@ -897,7 +896,7 @@ line-height: 1.625;
 }
 
 .testimonial__name {
-  color: #4a5568;
+  color: var(--dark-gray);
   line-height: 1.625;
   font-size: 1.25rem;
   font-weight: 700;
@@ -943,7 +942,7 @@ line-height: 1.5;
   align-items: center;
 }
 
-.testimonial__button svg {
+.testimonial__button img {
   width: 16px;
   height: 16px;
 }
@@ -1048,66 +1047,126 @@ align-items: center;
 /* FOOTER */
 
 footer { 
-  padding: 65px 0 25px; 
-  background: var(--purple); 
-  color: #fff; 
+  padding: 96px 32px; 
+  background-color: var(--purple-dark); 
+  margin-bottom: -32px;
+  position: relative;
+  overflow: hidden; 
 }
 
-.footer-grid { 
-  display: grid; 
-  grid-template-columns: repeat(5, 1fr); 
-  gap: 35px; 
-  padding-bottom: 45px; 
+.footer__columns {
+  margin-top: -48px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
 
-.footer-column h3 {
-   font-size: 14px; 
-   margin-bottom: 18px; 
+.footer__column {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.footer__column--title {
+   color: var(--light);
+   font-weight: 700;
+   line-height: 1.5;
   }
 
-.footer-column a { 
-  display: block; 
-  margin: 12px 0; 
-  color: #e9d8fd; 
-  font-size: 13px; 
+.footer__column--link { 
+  color: var(--light);
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  position: relative;
+  cursor: pointer; 
 }
 
-.footer-column a:hover { 
-  color: #fff; 
+.footer__column--link:after { 
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 100%;
+  background: #fff;
+  transition: all 300ms ease;
+  opacity: 0;
 }
 
-.footer-bottom { 
+.footer__column--link:hover:after {
+  opacity: 1;
+}
+
+.footer__bottom { 
   display: flex; 
   justify-content: space-between; 
-  align-items: center; 
-  gap: 20px; 
-  padding-top: 25px; 
-  border-top: 1px solid rgba(255,255,255,.25); 
-  color: #e9d8fd; 
-  font-size: 13px; 
+  align-items: center;  
 }
 
-.footer-logo { 
-  color: #fff; 
-  font-size: 22px; 
-  font-weight: 800; 
+.footer__divider {
+  width: 100%;
+  height: 2px;
+  margin: 64px 0;
+  background-color: rgb(116, 44, 255)
 }
 
-.social-links { 
+.footer__logo {
   display: flex; 
-  gap: 15px; 
+  align-items: center;
 }
 
-.social-links a { 
-  display: grid; 
-  width: 28px; 
-  height: 28px; 
-  place-items: center; 
-  border-radius: 50%; 
-  background: rgba(255,255,255,.18); 
-  color: #fff; 
-  font-weight: 700; 
+.footer__logo--img {
+  height: 32px;
+  width: 32px;
 }
+
+.footer__logo--text { 
+  font-size: 20px;
+  color: var(--light); 
+  font-weight: 900;
+  margin-left: 8px;
+  letter-spacing: 0.5em; 
+}
+
+.footer__copyright {
+  color: #cbd5e0;
+  font-weight: 500;
+}
+
+.footer__socials { 
+  display: flex; 
+  align-items: center;
+  margin-left: -16px
+}
+
+.link__icon {
+height: 16px;
+width: 16px;
+color: var(--dark);
+}
+
+.link__icon svg {
+  height: 16px;
+  width: 16px;  
+}
+
+.footer__social--link {
+  margin-left: 16px;
+  padding: 8px;
+  background: var(--light);
+  display: flex;
+  justify-content: center;
+  border-radius: 50%;
+  z-index: 2;
+  cursor: pointer;
+  transition: all 300ms ease;
+}
+
+
 
 /* Responsive layouts */
 
